@@ -2,7 +2,7 @@
 
 Google DREAM-RSI 固定来源：https://github.com/google-research/dream-rsi
 提交：8ec35bd2538220517ce1bfca4282db21b8c518db；Apache-2.0 及 third_party 原许可保留。
-Scrapling 来源：https://github.com/D4Vinci/Scrapling ，运行版本 0.5.1。
+Scrapling 来源：https://github.com/D4Vinci/Scrapling ，运行版本 0.5.4。
 
 示例用 10 页开发集、8 页回归验收集。2 页为公开演示网页快照，其他为人工构造变化。
 得分是按页平均的 70% 精确记录 F1 + 30% 字段 F1；缺失、重复、错误字段会扣分。

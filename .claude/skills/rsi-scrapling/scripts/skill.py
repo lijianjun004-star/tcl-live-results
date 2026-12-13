@@ -12,6 +12,14 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
+def scrapling_pin():
+    lines = (ROOT / 'requirements.txt').read_text(encoding='utf-8').splitlines()
+    pins = [line for line in lines if line.strip().lower().startswith('scrapling')]
+    match = re.fullmatch(r'scrapling\[fetchers,rag\]==(\d+\.\d+\.\d+)', pins[0].strip()) if len(pins) == 1 else None
+    if not match:
+        raise SystemExit('Expected one exact Scrapling pin in requirements.txt')
+    return match[1]
+
 def validate():
     text = (ROOT/'SKILL.md').read_text()
     match = re.match(r'^---\n(.*?)\n---\n', text, re.S)
@@ -27,6 +35,7 @@ def validate():
             raise SystemExit('Skill checksum mismatch: '+name)
         if p.suffix=='.py':
             ast.parse(data,filename=name)
+    scrapling_pin()
     return manifest
 
 def location():
@@ -67,7 +76,7 @@ def setup(mcp):
     run([*installer,'-r',ROOT/'requirements.txt'])
     run([*installer,'--no-deps','-e',payload/'vendor/dream-rsi'])
     if mcp:
-        run([*installer,'scrapling[ai]==0.5.1'])
+        run([*installer,f'scrapling[ai]=={scrapling_pin()}'])
     print(json.dumps({'status':'READY','runtime':str(cache),'mcp_requested':mcp,'model_requests':0}))
 
 def self_test(full):
@@ -102,7 +111,7 @@ def main():
         print('PASS: skill metadata, file hashes and Python syntax')
     elif args.action=='status':
         cache,python=location()
-        print(json.dumps({'runtime_present':python.is_file(),'runtime':str(cache),'source':'google-research/dream-rsi','scrapling':'0.5.1'}))
+        print(json.dumps({'runtime_present':python.is_file(),'runtime':str(cache),'source':'google-research/dream-rsi','scrapling':scrapling_pin()}))
     elif args.action=='setup':
         setup(args.mcp)
     elif args.action=='self-test':

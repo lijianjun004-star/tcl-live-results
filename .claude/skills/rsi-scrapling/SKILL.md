@@ -24,6 +24,9 @@ python <SKILL_DIR>/scripts/skill.py setup
 python <SKILL_DIR>/scripts/skill.py self-test
 ```
 
+After a skill update, run `validate` and `status` again. Each manifest uses a separate runtime cache.
+The `scrapling` field in `status` shows the required version from `requirements.txt`, including when no runtime exists.
+
 Python 3.12 is the validated environment; Python 3.10+ is required by the upstream library.
 Setup uses an isolated cache under `~/.cache/rsi-scrapling/`, not the skill folder or production repo.
 `RSI_SCRAPLING_HOME` may select a writable cache directory when a hosted environment requires it.

@@ -1,10 +1,10 @@
 {
   "name": "rsi-scrapling",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "files": {
     "SKILL.md": {
-      "bytes": 5159,
-      "sha256": "7653241db4b0757d5d35880abebc3881aee844f7b616145ffd0e7c8532b0e4ff"
+      "bytes": 5382,
+      "sha256": "bed9f34293ec9027cc62d624fa883679f95056913d4c57f7a38d8e303cfc60fd"
     },
     "payload/benchmark/__init__.py": {
       "bytes": 85,
@@ -524,15 +524,15 @@
     },
     "references/method.md": {
       "bytes": 1482,
-      "sha256": "4713710058e9538c175e2e18fe8b39ac223d1e243409314b19b3258f8b2b653d"
+      "sha256": "83b5dd4658cc0aecb3ab25c4031d76f072e785cd6632aa27cfb10d1fa3da77cc"
     },
     "requirements.txt": {
       "bytes": 45,
-      "sha256": "61f6236232ca07b5f01fbfb951485b4f149605f483e9f7ab20b7511e1ff898a0"
+      "sha256": "9fc64cc83710f220a03c532dc3fb8b625e58f1639434b3c932adac5121ef637d"
     },
     "scripts/skill.py": {
-      "bytes": 5800,
-      "sha256": "f90ce55ff1f9b93fe1964192bc08126d57196fdb31940146ef9a388d44701cb7"
+      "bytes": 6264,
+      "sha256": "0f55890552efd7b667f20bb907622b79368487876c5a952569b998d4da789679"
     }
   }
 }
